@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Approval Application</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef2f7;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+    text-align: center;
+    color: #173c70;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #173c70;
+    margin: 22px 0 12px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #397bd1;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #173c70;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #24599d;
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 6px;
+    background: #e7f4eb;
+    color: #185b32;
+    text-align: center;
+}
+
+.note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>LOAN APPLICATION</h1>
+<p class="subtitle">Apply for your loan online</p>
+
+<form id="loanForm">
+
+<h3>Personal Information</h3>
+
+<label>Full Name</label>
+<input type="text" id="name" required placeholder="Enter your full name">
+
+<label>Email Address</label>
+<input type="email" id="email" required placeholder="Enter email">
+
+<label>Mobile Number</label>
+<input type="tel" id="mobile" required
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10 digit mobile number">
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Address</label>
+<input type="text" id="address" required placeholder="Enter your address">
+
+<h3>Loan Details</h3>
+
+<label>Loan Type</label>
+<select id="loanType" required>
+    <option value="">Select Loan Type</option>
+    <option>Personal Loan</option>
+    <option>Home Loan</option>
+    <option>Education Loan</option>
+    <option>Business Loan</option>
+    <option>Vehicle Loan</option>
+</select>
+
+<label>Loan Amount (₹)</label>
+<input type="number" id="amount" min="1000"
+required placeholder="Enter loan amount">
+
+<label>Loan Duration</label>
+<select id="duration" required>
+    <option value="">Select Duration</option>
+    <option>1 Year</option>
+    <option>2 Years</option>
+    <option>3 Years</option>
+    <option>5 Years</option>
+    <option>10 Years</option>
+    <option>15 Years</option>
+    <option>20 Years</option>
+</select>
+
+<h3>Employment Details</h3>
+
+<label>Employment Type</label>
+<select id="employment" required>
+    <option value="">Select Employment</option>
+    <option>Salaried</option>
+    <option>Self Employed</option>
+    <option>Business Owner</option>
+</select>
+
+<label>Monthly Income (₹)</label>
+<input type="number" id="income" min="1"
+required placeholder="Enter monthly income">
+
+<label>Company / Business Name</label>
+<input type="text" id="company" required>
+
+<h3>Document Upload</h3>
+
+<label>Aadhaar / Identity Document</label>
+<input type="file" id="identity"
+accept=".pdf,.jpg,.jpeg,.png" required>
+
+<label>Income Proof</label>
+<input type="file" id="proof"
+accept=".pdf,.jpg,.jpeg,.png" required>
+
+<label>
+<input type="checkbox" id="consent"
+style="width:auto" required>
+I confirm that the information provided is correct.
+</label>
+
+<button type="submit">Submit Loan Application</button>
+
+</form>
+
+<div id="result"></div>
+
+<p class="note">
+Note: Submission of this form does not guarantee loan approval.
+All applications must be reviewed and verified by the lender.
+</p>
+
+</div>
+
+<script>
+
+document.getElementById("loanForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const amount = document.getElementById("amount").value;
+
+    const result = document.getElementById("result");
+
+    const applicationId =
+        "LN" + Date.now().toString().slice(-8);
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>Application Submitted!</h2>
+        <br>
+        <p>Thank you, ${name}.</p>
+        <p>Your loan application has been received.</p>
+        <br>
+        <strong>Application ID: ${applicationId}</strong>
+        <br><br>
+        <p>Requested Loan Amount: ₹${Number(amount).toLocaleString("en-IN")}</p>
+        <p>Status: Pending Verification</p>
+    `;
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
